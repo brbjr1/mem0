@@ -34,7 +34,7 @@ services:
       - MEM0_TELEMETRY=${MEM0_TELEMETRY:-true}
 
   postgres:
-      image: pgvector/pgvector:pg17
+      image: pgvector/pgvector:pg17-bookworm  # stay on Debian 12: a newer glibc changes sort order and needs a REINDEX
       container_name: mem0-postgres
       restart: unless-stopped
       shm_size: "128mb"
